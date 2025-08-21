@@ -1,0 +1,197 @@
+const board = document.getElementById('noticeBoard');
+const saveNotice = document.getElementById('saveNotice');
+const modal = new bootstrap.Modal(document.getElementById('noticeModal'));
+const postBtn = document.getElementById('postBtn');
+
+let notices = JSON.parse(localStorage.getItem('notices')) || [];
+ notices = [
+  {
+    title: "Tree Plantation Drive This Saturday",
+    text: "Help us plant 100 saplings at Green Valley Grounds on Saturday, 24th Aug, 8 AM onwards. Tools and snacks provided!",
+    date: "2025-08-18",
+    type: "Event",
+    comments: []
+  },
+  {
+    title: "Evening Yoga Sessions",
+    text: "Free yoga classes starting from August 25 at the Community Hall, Block B. Timings: 6–7 PM, Mon to Fri.",
+    date: "2025-08-19",
+    type: "Event",
+    comments: []
+  },
+  {
+    title: "Electricity Shutdown in Sector 9",
+    text: "Scheduled power cut on August 22 from 9 AM to 1 PM for maintenance work. Kindly plan accordingly.",
+    date: "2025-08-17",
+    type: "Announcement",
+    comments: []
+  },
+  {
+    title: "College Reopening Date Announced",
+    text: "Classes for the new semester will resume from August 26. Orientation for freshers on August 25.",
+    date: "2025-08-16",
+    type: "Announcement",
+    comments: []
+  },
+  {
+    title: "Looking to Buy Scooter",
+    text: "Seeking a used scooter in good condition. Budget up to ₹40,000. Contact: 98234XXXXX",
+    date: "2025-08-15",
+    type: "Buy",
+    comments: []
+  },
+  {
+    title: "Selling Washing Machine",
+    text: "LG 6kg fully automatic washing machine for sale. 2 years old, excellent condition. Asking ₹8,000. Contact: 98123XXXXX",
+    date: "2025-08-15",
+    type: "Sell",
+    comments: []
+  },
+  {
+    title: "Roommate Wanted",
+    text: "Spacious room available in a 2BHK flat near City Mall. Prefer working professionals. Rent: ₹7,500/month. Contact: 98765XXXXX",
+    date: "2025-08-14",
+    type: "Rent",
+    comments: []
+  },
+  {
+    title: "1BHK for Rent – Sector 10",
+    text: "Well-maintained 1BHK flat available for rent near hospital and metro. Rent: ₹12,000/month. Contact: 98989XXXXX",
+    date: "2025-08-14",
+    type: "Rent",
+    comments: []
+  }
+];
+
+  localStorage.setItem('notices', JSON.stringify(notices));
+function saveToStorage() {
+  localStorage.setItem('notices', JSON.stringify(notices));
+}
+
+function renderNotices() {
+  board.innerHTML = '';
+  notices.forEach((n, index) => {
+    const col = document.createElement('div');
+    col.className = 'col-md-5 col-sm-12 mb-4';
+
+    const card = document.createElement('div');
+    card.className = 'card shadow-sm notice-card';
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+ body.innerHTML = `
+  <style>
+    .card-form {
+      max-width: 600px;
+      margin: 24px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 30px 28px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #34495e;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .form-control-static {
+      background: #f0f4f8;
+      border: 1.5px solid #d1dce6;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      color: #2c3e50;
+      min-height: 38px;
+      user-select: text;
+    }
+    .form-textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .btn-toggle-comments {
+      display: block;
+      width: 100%;
+      background-color: #2980b9;
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 20px 0 28px 0;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 6px 16px rgba(41,128,185,0.4);
+    }
+    .btn-toggle-comments:hover {
+      background-color: #1f618d;
+    }
+    
+  </style>
+
+  <div class="card-form">
+    <div class="form-group">
+      <label class="form-label">Notice Type</label>
+      <div class="form-control-static">${n.type}</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Posted On</label>
+      <div class="form-control-static">${n.date}</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Title</label>
+      <div class="form-control-static">${n.title}</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Content</label>
+      <div class="form-control-static form-textarea">${n.text}</div>
+    </div>
+    </div>
+  </div>
+`;
+
+    card.appendChild(body);
+    col.appendChild(card);
+    board.appendChild(col);
+  });
+}
+
+
+
+postBtn.onclick = () => modal.show();
+
+saveNotice.onclick = () => {
+  const title = document.getElementById('noticeTitle').value.trim();
+  const text = document.getElementById('noticeText').value.trim();
+  const type = document.getElementById('noticeType').value;
+
+  if (!title || !text) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  const newNotice = {
+    title,
+    text,
+    type,
+    date: new Date().toLocaleString(),
+    comments: []
+  };
+
+  notices.unshift(newNotice);
+  saveToStorage();
+  renderNotices();
+  modal.hide();
+};
+
+renderNotices();

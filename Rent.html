@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rent Notices</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      background-color: #f5f7fa;
+    }
+    main {
+      flex: 1;
+    }
+    .announcement-box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-left: 6px solid #198754; 
+    }
+    .announcement-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .announcement-date {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-bottom: 5px;
+    }
+    .announcement-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .announcement-text {
+      font-size: 0.95rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="index1.html">Notice Board</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto align-items-center gap-3">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="/index1.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="/announcements.html">Announcements</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="/events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="/Buysell.html">Buy/Sell</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold active text-success" href="/Rent.html">Rent</a></li>
+          <li class="nav-item">
+            <button class="btn btn-primary btn-sm rounded-pill px-4" onclick="location.href='/feedback.html'">Feedback</button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-4" id="loginBtn" onclick="location.href='/login.html'">Admin Login</button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-danger btn-sm rounded-pill px-4 d-none" id="logoutBtn" onclick="logout()">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <h2 class="mb-4 fw-bold text-success">Rent</h2>
+    <div id="noticeBoard" class="row g-4"></div>
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3 border-top">
+    © 2025 Community Notice Board <br> Created by Mahek Bhatia (IT B)
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const board = document.getElementById('noticeBoard');
+    let notices = JSON.parse(localStorage.getItem('notices')) || [];
+    notices = notices.filter(n => n.type === 'Rent');
+
+    function renderNotices() {
+      board.innerHTML = '';
+      notices.forEach(n => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6';
+        col.innerHTML = `
+          <div class="announcement-box">
+            <div class="announcement-date">${n.date}</div>
+            <div class="announcement-title">${n.title}</div>
+            <div class="announcement-text">${n.text}</div>
+          </div>
+        `;
+        board.appendChild(col);
+      });
+    }
+    renderNotices();
+  </script>
+</body>
+</html>
